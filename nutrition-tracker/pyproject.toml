@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nutrition-tracker-mcp"
+version = "1.0.0"
+description = "MCP server for macro tracking, protein density calculations, and daily nutrition monitoring"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Ammon Kansupada" }
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=1.0.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/ammonkansupada/nutrition-tracker-mcp"
+Repository = "https://github.com/ammonkansupada/nutrition-tracker-mcp"
+
+[project.scripts]
+nutrition-tracker-mcp = "nutrition_tracker_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 88
+target-version = ['py312']

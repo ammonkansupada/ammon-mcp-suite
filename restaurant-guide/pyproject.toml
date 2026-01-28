@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "restaurant-guide-mcp"
+version = "1.0.0"
+description = "MCP server for finding macro-friendly restaurant options and menu analysis"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Ammon Kansupada" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=1.0.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "httpx>=0.24.0",
+]
+
+[project.scripts]
+restaurant-guide-mcp = "restaurant_guide_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
